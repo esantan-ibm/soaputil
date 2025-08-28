@@ -1,0 +1,15 @@
+{% macro type_definition(type_name, type_data) %}
+{% if type_name.endswith('Input') %}
+input {{ type_name }} {
+{% else %}
+type {{ type_name }} {
+{% endif %}
+  {% for field, field_type in type_data.items() %}
+  {{ field }}: {{ field_type }}
+  {% endfor %}
+}
+{% endmacro %}
+
+{% for type_name, type_data in type_definitions.items() %}
+{{ type_definition(type_name, type_data) }}
+{% endfor %}
